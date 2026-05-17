@@ -74,7 +74,10 @@ def main() -> int:
     rel_paths = {str(p.relative_to(vault)) for p in pages}
     index_refs = parse_index(vault)
 
-    orphans = sorted(rel_paths - index_refs - {f"memory/{n}" for n in ("user.md", "preferences.md")})
+    # Orphans = pages that should be in INDEX but aren't. Exclude one-shot
+    # dirs (inbox, journal daily) and the memory files (always-loaded, not pages).
+    candidates = {r for r in rel_paths if not is_one_shot(r)} - {f"memory/{n}" for n in ("user.md", "preferences.md")}
+    orphans = sorted(candidates - index_refs)
     stale = sorted(index_refs - rel_paths)
 
     format_issues: list[str] = []
