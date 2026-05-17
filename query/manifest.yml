@@ -1,0 +1,6 @@
+name: query
+version: 0.1.0
+description: Answer "what do I know about X" via INDEX-first navigation, citation, and compiled summaries
+provides:
+  - skill: skills/brain-query
+requires_brain: ">=0.1.0"

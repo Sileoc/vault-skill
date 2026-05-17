@@ -1,0 +1,6 @@
+name: capture
+version: 0.1.0
+description: Propose-and-accept workflow for filing new content into the vault (Karpathy capture protocol)
+provides:
+  - skill: skills/brain-capture
+requires_brain: ">=0.1.0"

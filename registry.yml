@@ -1,16 +1,21 @@
 # brain marketplace registry
 # Each plugin lives in plugins/<name>/ with a manifest.yml.
-# This file is informational — `brain plugin list` walks the directory directly.
+# `defaults:` lists plugins installed by `brain init` unless --no-defaults.
+
+defaults:
+  - lint
+  - capture
+  - query
 
 plugins:
   - name: lint
     description: Vault health check — orphans, stale INDEX, format violations, broken wikilinks
-    provides: [skill, script]
+    provides: [script, skill]
 
   - name: capture
-    description: Propose-and-accept workflow for filing new content into the vault
+    description: Propose-and-accept workflow for filing new content (Karpathy capture protocol)
     provides: [skill]
 
-  - name: journal-daily
-    description: Daily journal scaffolding (page archetype + optional cron)
-    provides: [skill, template]
+  - name: query
+    description: Answer "what do I know about X" via INDEX-first navigation + citations
+    provides: [skill]
