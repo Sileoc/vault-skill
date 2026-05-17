@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""brain-lint — vault health check.
+
+Run from inside a vault (or pass --vault <path>).
+Checks:
+  - orphan pages (files not referenced by INDEX.md)
+  - stale INDEX entries (INDEX references missing files)
+  - format violations (compiled-truth pages missing --- or ## Timeline)
+  - broken wikilinks [[page]]
+
+Proposes fixes — does not auto-fix.
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+WIKILINK_RE = re.compile(r"\[\[([^\]]+)\]\]")
+PARA_DIRS = ("00-Inbox", "01-Projects", "02-Areas", "03-Resources", "04-Archive", "memory")
+ONE_SHOT_DIRS = ("00-Inbox", "02-Areas/Journal/Daily")
+SKIP_FILES = {"SCHEMA.md", "INDEX.md", "CLAUDE.md", "README.md", "TASK.md", "STATUS.md", "PROGRESS.md"}
+
+
+def find_vault(start: Path) -> Path | None:
+    cur = start.resolve()
+    for p in [cur, *cur.parents]:
+        if (p / ".brain" / "lock.json").exists():
+            return p
+    return None
+
+
+def collect_pages(vault: Path) -> list[Path]:
+    pages = []
+    for d in PARA_DIRS:
+        root = vault / d
+        if root.exists():
+            for f in root.rglob("*.md"):
+                pages.append(f)
+    return pages
+
+
+INDEX_ENTRY_RE = re.compile(r"^\s*-\s*\[([^\]]+\.md)\]")
+
+
+def parse_index(vault: Path) -> set[str]:
+    idx = vault / "INDEX.md"
+    if not idx.exists():
+        return set()
+    refs = set()
+    for line in idx.read_text().splitlines():
+        m = INDEX_ENTRY_RE.match(line)
+        if m:
+            refs.add(m.group(1).strip())
+    return refs
+
+
+def is_one_shot(rel: str) -> bool:
+    return any(rel.startswith(d) for d in ONE_SHOT_DIRS)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--vault", help="vault path (default: auto-discover)")
+    args = ap.parse_args()
+
+    vault = Path(args.vault).resolve() if args.vault else find_vault(Path.cwd())
+    if vault is None:
+        print("brain-lint: not inside a vault", file=sys.stderr)
+        return 2
+
+    pages = collect_pages(vault)
+    rel_paths = {str(p.relative_to(vault)) for p in pages}
+    index_refs = parse_index(vault)
+
+    orphans = sorted(rel_paths - index_refs - {f"memory/{n}" for n in ("user.md", "preferences.md")})
+    stale = sorted(index_refs - rel_paths)
+
+    format_issues: list[str] = []
+    for p in pages:
+        rel = str(p.relative_to(vault))
+        if is_one_shot(rel) or p.name in SKIP_FILES:
+            continue
+        text = p.read_text()
+        if "---" not in text or "## Timeline" not in text:
+            format_issues.append(rel)
+
+    broken_links: list[tuple[str, str]] = []
+    page_names = {p.stem for p in pages}
+    for p in pages:
+        for m in WIKILINK_RE.finditer(p.read_text()):
+            target = m.group(1).strip()
+            if target not in page_names:
+                broken_links.append((str(p.relative_to(vault)), target))
+
+    print(f"vault: {vault}")
+    print(f"pages: {len(pages)}\n")
+
+    def section(title: str, items):
+        print(f"── {title} ── ({len(items)})")
+        if not items:
+            print("  none")
+        else:
+            for x in items:
+                print(f"  {x}")
+        print()
+
+    section("orphan pages (not in INDEX.md)", orphans)
+    section("stale INDEX entries (file missing)", stale)
+    section("format violations (no --- or ## Timeline)", format_issues)
+    section("broken wikilinks", [f"{src} → [[{tgt}]]" for src, tgt in broken_links])
+
+    issues = len(orphans) + len(stale) + len(format_issues) + len(broken_links)
+    print(f"total issues: {issues}")
+    return 1 if issues else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
