@@ -9,11 +9,15 @@ Run the installed lint script and surface the results to the owner.
 
 ## How
 
-```
-.brain/bin/brain-lint
-```
+Run the script. Two install paths:
 
-(Or `brain-lint` if `.brain/bin` is on PATH.)
+- **Installed via `brain plugin install lint`** (per-vault):
+  `.brain/bin/brain-lint`
+- **Installed via Claude `/plugin install brain-lint@brain-package`** (global):
+  `${CLAUDE_PLUGIN_ROOT}/scripts/brain-lint`
+
+Both behave identically. Pass `--vault <path>` to operate on a vault
+that isn't in your cwd ancestry.
 
 The script exits non-zero when there are issues. Do not auto-fix.
 Per the brain's working principle (`SCHEMA.md` § Capture protocol),

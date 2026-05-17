@@ -1,0 +1,8 @@
+{
+  "name": "brain-query",
+  "version": "0.1.0",
+  "description": "Answer 'what do I know about X' via INDEX-first navigation and citations",
+  "author": {
+    "name": "Sileoc"
+  }
+}

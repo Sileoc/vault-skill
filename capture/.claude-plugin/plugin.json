@@ -1,0 +1,8 @@
+{
+  "name": "brain-capture",
+  "version": "0.1.0",
+  "description": "Propose-and-accept workflow for filing new content (Karpathy capture protocol)",
+  "author": {
+    "name": "Sileoc"
+  }
+}
