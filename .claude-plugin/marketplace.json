@@ -1,0 +1,14 @@
+{
+  "name": "vault-skill",
+  "description": "Self-hosted marketplace for the vault-skill plugin — lint, query, and capture skills for PARA-organized markdown vaults",
+  "owner": {
+    "name": "Sileoc"
+  },
+  "plugins": [
+    {
+      "name": "vault-skill",
+      "source": ".",
+      "description": "Lint, query, and capture skills for personal note-taking brains (Karpathy-style LLM Wiki)"
+    }
+  ]
+}

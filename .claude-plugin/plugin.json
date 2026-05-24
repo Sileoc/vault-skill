@@ -1,0 +1,8 @@
+{
+  "name": "vault-skill",
+  "version": "0.1.0",
+  "description": "Personal note-taking brain — lint, query, and capture skills for PARA-organized markdown vaults",
+  "author": {
+    "name": "Sileoc"
+  }
+}

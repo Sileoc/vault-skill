@@ -7,6 +7,16 @@ description: Answer "what do I know about X" questions by reading the brain. Tri
 
 Implements the query pattern from `SCHEMA.md` § Querying.
 
+## Vault discovery
+
+Walk cwd upward until you find a directory containing `.brain/`.
+That directory is the vault root; all paths below (`SCHEMA.md`,
+`INDEX.md`, `memory/`, PARA folders) are relative to it.
+
+If no `.brain/` is found upward from cwd, tell the owner they're not
+inside a vault and stop. Don't operate on the current directory or
+guess.
+
 ## Flow
 
 1. **Consult `INDEX.md` first.** It's the directory of every page.

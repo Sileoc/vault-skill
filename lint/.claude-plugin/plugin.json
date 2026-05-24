@@ -1,8 +1,0 @@
-{
-  "name": "brain-lint",
-  "version": "0.1.0",
-  "description": "Vault health check — orphans, stale INDEX, format violations, broken wikilinks",
-  "author": {
-    "name": "Sileoc"
-  }
-}

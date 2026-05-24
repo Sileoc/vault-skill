@@ -7,17 +7,25 @@ description: Run vault health check via the installed brain-lint script. Use whe
 
 Run the installed lint script and surface the results to the owner.
 
+## Vault discovery
+
+Walk cwd upward until you find a directory containing `.brain/`.
+That directory is the vault root; the script auto-discovers it the
+same way, so just run it from inside the vault (or any subdirectory).
+
+If no `.brain/` is found upward from cwd, tell the owner they're not
+inside a vault and stop. Don't guess.
+
 ## How
 
-Run the script. Two install paths:
+Run the script:
 
-- **Installed via `brain plugin install lint`** (per-vault):
-  `.brain/bin/brain-lint`
-- **Installed via Claude `/plugin install brain-lint@brain-package`** (global):
-  `${CLAUDE_PLUGIN_ROOT}/scripts/brain-lint`
+```
+${CLAUDE_PLUGIN_ROOT}/scripts/brain-lint
+```
 
-Both behave identically. Pass `--vault <path>` to operate on a vault
-that isn't in your cwd ancestry.
+It walks up from cwd to find the vault root. To target a vault
+outside cwd ancestry, pass `--vault <path>`.
 
 The script exits non-zero when there are issues. Do not auto-fix.
 Per the brain's working principle (`SCHEMA.md` § Capture protocol),

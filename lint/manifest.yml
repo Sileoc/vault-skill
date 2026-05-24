@@ -1,7 +1,0 @@
-name: lint
-version: 0.1.0
-description: Vault health check — orphans, stale INDEX, format violations, broken wikilinks
-provides:
-  - script:   scripts/brain-lint
-  - skill:    skills/brain-lint
-requires_brain: ">=0.1.0"

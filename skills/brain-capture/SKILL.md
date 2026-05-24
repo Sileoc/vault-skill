@@ -7,6 +7,15 @@ description: File new content into the vault via the propose-and-accept protocol
 
 Implements the capture protocol from `SCHEMA.md` § Capture protocol.
 
+## Vault discovery
+
+Walk cwd upward until you find a directory containing `.brain/`.
+That directory is the vault root; all writes go inside it.
+
+If no `.brain/` is found upward from cwd, tell the owner they're not
+inside a vault and stop. Never create vault files in the current
+directory or guess at the destination.
+
 ## The rule
 
 **AI proposes, human accepts. Always.** You may never silently write

@@ -26,7 +26,7 @@ SKIP_FILES = {"SCHEMA.md", "INDEX.md", "CLAUDE.md", "README.md", "TASK.md", "STA
 def find_vault(start: Path) -> Path | None:
     cur = start.resolve()
     for p in [cur, *cur.parents]:
-        if (p / ".brain" / "lock.json").exists():
+        if (p / ".brain").is_dir():
             return p
     return None
 
