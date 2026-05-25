@@ -5,13 +5,15 @@ brains (Karpathy-style LLM Wiki on PARA-organized markdown vaults).
 
 ## What's inside
 
+- **brain-query** — answer "what do I know about X" by reading
+  `INDEX.md` first, then the relevant pages, with citations.
 - **brain-lint** — vault health check: orphans, stale INDEX, format
   violations, broken `[[wikilinks]]`. Runs the bundled
   `scripts/brain-lint` Python script. Proposes fixes, never auto-fixes.
-- **brain-query** — answer "what do I know about X" by reading
-  `INDEX.md` first, then the relevant pages, with citations.
-- **brain-capture** — file new content into the vault via the
-  propose-and-accept protocol. AI proposes, human accepts. Always.
+- **brain-broadcast** — write new content + propagate downstream:
+  after a primary write is accepted, scans the reference graph
+  (wikilinks, citations, keywords) and proposes follow-up edits to
+  any dependent pages. AI proposes, human accepts each one.
 
 All three skills auto-discover the vault by walking cwd upward
 looking for a `.brain/` directory. No configuration needed.
